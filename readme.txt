@@ -136,6 +136,16 @@ In `resources/js/` inside the plugin, and publicly at [github.com/wpintegrations
 
 The **Logs** tab shows every delivery with the full request and response.
 
+== Screenshots ==
+
+1. Start a new integration: MailerLite is the destination.
+2. Pick the form plugin: Contact Form 7, Elementor Pro, WPForms, Fluent Forms or Gravity Forms.
+3. Choose the form whose submissions go to MailerLite.
+4. Map the form's fields to MailerLite's, the consent checkbox included, choose groups, and decide how new and existing subscribers are handled.
+5. Every integration in one list, switched on or off with a click.
+6. The delivery log shows what reached MailerLite.
+7. Settings: your MailerLite API token, stored encrypted, and how long logs are kept.
+
 == Changelog ==
 
 = 1.0.1 =
