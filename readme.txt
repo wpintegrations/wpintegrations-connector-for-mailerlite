@@ -4,11 +4,11 @@ Tags: mailerlite, contact form 7, wpforms, gravity forms, newsletter
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send Contact Form 7, Elementor Pro, WPForms, Fluent Forms and Gravity Forms submissions to MailerLite as subscribers, in the groups you choose.
+Send Contact Form 7, Elementor Pro, WPForms, Fluent Forms, Gravity Forms, Forminator, Ninja Forms and Formidable submissions to MailerLite.
 
 == Description ==
 
@@ -21,13 +21,16 @@ Send Contact Form 7, Elementor Pro, WPForms, Fluent Forms and Gravity Forms subm
 * WPForms (Lite and paid editions)
 * Fluent Forms
 * Gravity Forms
+* Forminator
+* Ninja Forms
+* Formidable Forms
 
 One plugin covers them all: each integration picks a form plugin, then a form, then the MailerLite fields it fills.
 
 = Why this plugin =
 
 * **Every MailerLite field, custom fields included** — map your form's fields to the subscriber's email, the built-in fields (name, last name, company, phone, country, state, city, zip) and your account's own custom fields, read live from MailerLite. Numbers and dates are sent in the format MailerLite expects. No renaming form fields to match MailerLite.
-* **Name parts** — a WPForms, Fluent Forms or Gravity Forms name field offers first and last name separately, so they land in the right MailerLite fields.
+* **Name parts** — a WPForms, Fluent Forms, Gravity Forms, Forminator or Formidable name field offers first and last name separately, so they land in the right MailerLite fields.
 * **Groups** — add every subscriber from a form to one or more MailerLite groups, picked from your account's own groups. Groups a subscriber is already in are kept.
 * **Consent checkbox** — map your form's consent box, and only people who tick it are added.
 * **Double opt-in** — new subscribers can start as unconfirmed, so MailerLite emails them a confirmation link; or follow your MailerLite setting.
@@ -37,7 +40,7 @@ One plugin covers them all: each integration picks a form plugin, then a form, t
 
 = What this free version includes =
 
-* Unlimited integrations, across all five form plugins
+* Unlimited integrations, across all eight form plugins
 * Email, every built-in field and your own custom fields, with numbers and dates sent in the right format
 * A consent checkbox that decides whether the person is added
 * New subscribers as active or unconfirmed (double opt-in), or following your MailerLite setting
@@ -69,7 +72,7 @@ The bundle includes these open-source libraries:
 * Ant Design 5.29.3 (MIT) — [github.com/ant-design/ant-design](https://github.com/ant-design/ant-design)
 * Ant Design Icons 5.6.1 (MIT) — [github.com/ant-design/ant-design-icons](https://github.com/ant-design/ant-design-icons)
 
-This plugin is built by WPIntegrations and is not affiliated with, endorsed by, or sponsored by MailerLite, Contact Form 7, Elementor, WPForms, Fluent Forms or Gravity Forms. All names are the trademarks of their respective owners, used here only to describe what the plugin connects.
+This plugin is built by WPIntegrations and is not affiliated with, endorsed by, or sponsored by MailerLite, Contact Form 7, Elementor, WPForms, Fluent Forms, Gravity Forms, Forminator, Ninja Forms or Formidable Forms. All names are the trademarks of their respective owners, used here only to describe what the plugin connects.
 
 = Requirements =
 
@@ -139,7 +142,7 @@ The **Logs** tab shows every delivery with the full request and response.
 == Screenshots ==
 
 1. Start a new integration: MailerLite is the destination.
-2. Pick the form plugin: Contact Form 7, Elementor Pro, WPForms, Fluent Forms or Gravity Forms.
+2. Pick the form plugin: Contact Form 7, Elementor Pro, WPForms, Fluent Forms, Gravity Forms, Forminator, Ninja Forms or Formidable Forms.
 3. Choose the form whose submissions go to MailerLite.
 4. Map the form's fields to MailerLite's, the consent checkbox included, choose groups, and decide how new and existing subscribers are handled.
 5. Every integration in one list, switched on or off with a click.
@@ -147,6 +150,9 @@ The **Logs** tab shows every delivery with the full request and response.
 7. Settings: your MailerLite API token, stored encrypted, and how long logs are kept.
 
 == Changelog ==
+
+= 1.1.0 =
+* New form plugins: Forminator, Ninja Forms and Formidable Forms.
 
 = 1.0.1 =
 * The Pro card on the Settings page now links to the plugin's own page on wpintegrations.net.

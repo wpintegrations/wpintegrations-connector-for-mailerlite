@@ -39,7 +39,7 @@ delete_option( 'wpi_mlite_recent_shapes' );
 
 // Transients: each form plugin's scan cache, plus MailerLite group
 // and field caches swept by prefix (they are keyed by a hash of the API key).
-foreach ( array( 'elementor', 'cf7', 'wpforms', 'fluentform', 'gravityforms' ) as $wpi_mlite_trigger ) {
+foreach ( array( 'elementor', 'cf7', 'wpforms', 'fluentform', 'gravityforms', 'forminator', 'ninjaforms', 'formidable' ) as $wpi_mlite_trigger ) {
 	delete_transient( 'wpi_mlite_' . $wpi_mlite_trigger . '_forms' );
 }
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall cleanup.

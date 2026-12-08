@@ -13,7 +13,10 @@ use WPIntegrations\MailerLiteConnector\Integrations\Registry;
 use WPIntegrations\MailerLiteConnector\Integrations\Triggers\ContactForm7\ContactForm7Trigger;
 use WPIntegrations\MailerLiteConnector\Integrations\Triggers\Elementor\ElementorTrigger;
 use WPIntegrations\MailerLiteConnector\Integrations\Triggers\FluentForms\FluentFormsTrigger;
+use WPIntegrations\MailerLiteConnector\Integrations\Triggers\Formidable\FormidableTrigger;
+use WPIntegrations\MailerLiteConnector\Integrations\Triggers\Forminator\ForminatorTrigger;
 use WPIntegrations\MailerLiteConnector\Integrations\Triggers\GravityForms\GravityFormsTrigger;
+use WPIntegrations\MailerLiteConnector\Integrations\Triggers\NinjaForms\NinjaFormsTrigger;
 use WPIntegrations\MailerLiteConnector\Integrations\Triggers\WPForms\WPFormsTrigger;
 
 defined( 'ABSPATH' ) || exit;
@@ -30,6 +33,9 @@ final class IntegrationServiceProvider extends ServiceProvider {
 		$registry->add_trigger( $this->app->make( WPFormsTrigger::class ) );
 		$registry->add_trigger( $this->app->make( FluentFormsTrigger::class ) );
 		$registry->add_trigger( $this->app->make( GravityFormsTrigger::class ) );
+		$registry->add_trigger( $this->app->make( ForminatorTrigger::class ) );
+		$registry->add_trigger( $this->app->make( NinjaFormsTrigger::class ) );
+		$registry->add_trigger( $this->app->make( FormidableTrigger::class ) );
 		$registry->add_action( $this->app->make( MailerLiteAction::class ) );
 
 		/**
