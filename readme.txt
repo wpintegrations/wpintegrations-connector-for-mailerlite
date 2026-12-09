@@ -141,13 +141,12 @@ The **Logs** tab shows every delivery with the full request and response.
 
 == Screenshots ==
 
-1. Start a new integration: MailerLite is the destination.
-2. Pick the form plugin: Contact Form 7, Elementor Pro, WPForms, Fluent Forms, Gravity Forms, Forminator, Ninja Forms or Formidable Forms.
-3. Choose the form whose submissions go to MailerLite.
-4. Map the form's fields to MailerLite's, the consent checkbox included, choose groups, and decide how new and existing subscribers are handled.
-5. Every integration in one list, switched on or off with a click.
-6. The delivery log shows what reached MailerLite.
-7. Settings: your MailerLite API token, stored encrypted, and how long logs are kept.
+1. Start a new integration and pick the form plugin: Contact Form 7, Elementor Pro, WPForms, Fluent Forms, Gravity Forms, Forminator, Ninja Forms or Formidable Forms.
+2. Choose the form whose submissions go to MailerLite.
+3. Map the form's fields to MailerLite's, the consent checkbox included, choose groups, and decide how new and existing subscribers are handled.
+4. Every integration in one list, switched on or off with a click.
+5. The delivery log shows what reached MailerLite.
+6. Settings: your MailerLite API token, stored encrypted, and how long logs are kept.
 
 == Changelog ==
 
