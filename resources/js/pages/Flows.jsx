@@ -11,14 +11,12 @@ import {
   Steps,
   Dropdown,
   Flex,
-  Radio,
   Alert,
   Checkbox,
   Switch,
   Empty,
   Typography,
   Tooltip,
-  Card,
   App as AntApp
 } from 'antd'
 import {
@@ -33,12 +31,6 @@ import {
 import { api } from '../api'
 import { formatDate } from '../format'
 import BrandLoader from '../components/BrandLoader'
-
-// Short blurbs for the destination step. Keep in sync with the action labels.
-const ACTION_DESCRIPTIONS = {
-  mailerlite:
-    'Adds or updates a MailerLite subscriber from each submission, and adds them to the groups you choose.'
-}
 
 // Groups gated behind a boolean flow setting: offered only while the toggle is
 // on. A group with no entry here is always written.
@@ -332,17 +324,6 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
     )
   }
 
-  // The destination is chosen inside the editor, so its own connection can
-  // only be checked once it is known — on the way out of the first step.
-  const requireConnection = aKey =>
-    connectionFor(aKey) ||
-    goToSettings(
-      `Connect ${actionLabel(aKey)} first`,
-      `${actionLabel(
-        aKey
-      )} delivers through its API key, and none is saved yet. Add it under Settings, then come back.`
-    )
-
   const openEditor = flow => {
     const aKey = flow?.action_key || meta.actions[0]?.key
     setActionKey(aKey)
@@ -369,7 +350,7 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
             // Legacy "all forms" flows ('') must pick a form when next edited.
             trigger_source: flow.trigger_source || undefined,
             // Stored as-is: actionKey only updates next render, so pinning the
-            // required rows here would use the previous action's. The step-2
+            // required rows here would use the previous action's. The mapping
             // effect pins them once the mapping step opens.
             field_map: (flow.field_map || []).filter(Boolean),
             settings: nextSettings
@@ -401,17 +382,6 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
     setOptionMap({})
   }, [actionKey])
 
-  const nextFromDestination = () => {
-    if (!meta.actions.length) {
-      message.warning('No destination available.')
-      return
-    }
-    if (!requireConnection(actionKey)) {
-      return
-    }
-    setStep(1)
-  }
-
   const next = async () => {
     try {
       await form.validateFields(['title'])
@@ -426,7 +396,7 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
       message.warning('Pick the form this integration listens to.')
       return
     }
-    setStep(2)
+    setStep(1)
   }
 
   // Mapping targets, grouped by the record they write. Required targets live
@@ -453,7 +423,7 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
   // this flow no longer writes are dropped (they would never be sent), and the
   // pinned required rows are rebuilt around whatever is required now.
   useEffect(() => {
-    if (editing === null || step < 2) {
+    if (editing === null || step < 1) {
       return
     }
     const rows = (form.getFieldValue('field_map') || []).filter(Boolean)
@@ -611,7 +581,7 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
     .join(',')
 
   useEffect(() => {
-    if (editing === null || step < 2) {
+    if (editing === null || step < 1) {
       return
     }
     const ctxSettings = form.getFieldValue('settings') || {}
@@ -637,7 +607,7 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
 
     if (!values.trigger_key || !values.trigger_source) {
       message.warning('Pick the form this integration listens to.')
-      setStep(1)
+      setStep(0)
       return
     }
 
@@ -827,7 +797,7 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
     }
   ]
 
-  const steps = [{ title: 'Destination' }, { title: 'Form' }, { title: 'Map fields' }]
+  const steps = [{ title: 'Form' }, { title: 'Map fields' }]
 
   if (!ready) {
     return <BrandLoader />
@@ -931,7 +901,7 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
           emptyText: q ? (
             <Empty description={`No integrations match “${query.trim()}”.`} />
           ) : (
-            <Empty description="No integrations yet — send your form submissions to MailerLite in three quick steps.">
+            <Empty description="No integrations yet — send your form submissions to MailerLite in two quick steps.">
               <Button
                 type="primary"
                 icon={<PlusOutlined />}
@@ -960,48 +930,8 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
         />
 
         <Form form={form} layout="vertical" requiredMark={false}>
-          {/* Step 1 — pick the destination. */}
+          {/* Step 1 — pick the form. Steps stay mounted so values persist. */}
           <div style={{ display: step === 0 ? 'block' : 'none' }}>
-            <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>
-              {meta.actions.length > 1
-                ? 'Where should submissions go? You can change this later.'
-                : 'Where submissions go.'}
-            </Typography.Paragraph>
-            {meta.actions.length > 1 ? (
-              <Radio.Group value={actionKey} onChange={e => setActionKey(e.target.value)}>
-                <Flex vertical gap={8}>
-                  {meta.actions.map(a => (
-                    <Radio.Button
-                      key={a.key}
-                      value={a.key}
-                      style={{
-                        height: 'auto',
-                        whiteSpace: 'normal',
-                        padding: '10px 14px'
-                      }}
-                    >
-                      <div>
-                        <strong>{a.label}</strong>
-                      </div>
-                      <div style={{ fontSize: 12, color: '#646970' }}>
-                        {ACTION_DESCRIPTIONS[a.key] || a.label}
-                      </div>
-                    </Radio.Button>
-                  ))}
-                </Flex>
-              </Radio.Group>
-            ) : (
-              <Card size="small">
-                <strong>{action?.label}</strong>
-                <div style={{ fontSize: 12, color: '#646970' }}>
-                  {ACTION_DESCRIPTIONS[action?.key] || action?.label}
-                </div>
-              </Card>
-            )}
-          </div>
-
-          {/* Step 2 — pick the form. Steps stay mounted so values persist. */}
-          <div style={{ display: step === 1 ? 'block' : 'none' }}>
             {trigger && !trigger.available && (
               <Alert
                 type="warning"
@@ -1065,8 +995,8 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
             </Form.Item>
           </div>
 
-          {/* Step 3 — field mapping + options */}
-          <div style={{ display: step === 2 ? 'block' : 'none' }}>
+          {/* Step 2 — field mapping + options */}
+          <div style={{ display: step === 1 ? 'block' : 'none' }}>
             <Flex justify="space-between" align="center" gap={8} style={{ marginBottom: 12 }}>
               <Typography.Text type="secondary">
                 Match your form fields to {action?.label} fields.
@@ -1155,16 +1085,11 @@ export default function Flows({ meta, onChanged, onGoToSettings }) {
           <Button onClick={close}>Cancel</Button>
           {step > 0 && <Button onClick={() => setStep(step - 1)}>Back</Button>}
           {step === 0 && (
-            <Button type="primary" onClick={nextFromDestination}>
-              Next
-            </Button>
-          )}
-          {step === 1 && (
             <Button type="primary" onClick={next}>
               Next
             </Button>
           )}
-          {step === 2 && (
+          {step === 1 && (
             <Button type="primary" loading={saving} onClick={save}>
               {editing?.id ? 'Save changes' : 'Finish & activate'}
             </Button>
