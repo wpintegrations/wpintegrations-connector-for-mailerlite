@@ -1,6 +1,6 @@
 === WPIntegrations Form Connector for MailerLite ===
 Contributors: wpintegrations
-Tags: mailerlite, contact form 7, wpforms, gravity forms, newsletter
+Tags: mailerlite, contact form 7, elementor, wpforms, gravity forms
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,7 +8,7 @@ Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send Contact Form 7, Elementor Pro, WPForms, Fluent Forms, Gravity Forms, Forminator, Ninja Forms and Formidable submissions to MailerLite.
+Connect WordPress forms to MailerLite: Contact Form 7, Elementor Pro, WPForms, Gravity, Fluent, Ninja Forms and more become subscribers.
 
 == Description ==
 
@@ -98,6 +98,10 @@ No data is sent to WPIntegrations or any other third party. MailerLite terms of 
 The full walkthrough, consent and double opt-in included, is in the [getting-started guide](https://wpintegrations.net/docs/wordpress-forms-mailerlite-getting-started/).
 
 == Frequently Asked Questions ==
+
+= How do I connect Contact Form 7, WPForms or Gravity Forms to MailerLite? =
+
+Add your MailerLite API token on the Settings tab, create an integration, pick the form plugin and the form, then map the fields. Email is the only required field. Submit the form once and check the Logs tab. The steps are the same for Elementor Pro, Fluent Forms, Forminator, Ninja Forms and Formidable Forms.
 
 = Which fields do I have to map? =
 
