@@ -36,6 +36,7 @@ delete_option( 'wpi_mlite_settings' );
 delete_option( 'wpi_mlite_version' );
 delete_option( 'wpi_mlite_migrations' );
 delete_option( 'wpi_mlite_recent_shapes' );
+delete_option( 'wpi_mlite_review_dismissed' );
 
 // Transients: each form plugin's scan cache, plus MailerLite group
 // and field caches swept by prefix (they are keyed by a hash of the API key).

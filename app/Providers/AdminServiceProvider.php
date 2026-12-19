@@ -8,6 +8,7 @@
 namespace WPIntegrations\MailerLiteConnector\Providers;
 
 use WPIntegrations\MailerLiteConnector\Core\ServiceProvider;
+use WPIntegrations\MailerLiteConnector\Services\ReviewPrompt;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -188,11 +189,12 @@ final class AdminServiceProvider extends ServiceProvider {
 
 		return 'window.wpi_mliteBoot = ' . wp_json_encode(
 			array(
-				'restUrl' => esc_url_raw( rest_url( WPI_MLITE_REST_NS ) ),
-				'nonce'   => wp_create_nonce( 'wp_rest' ),
-				'version' => WPI_MLITE_VERSION,
-				'tab'     => $tab,
-				'tabUrls' => $tab_urls,
+				'restUrl'   => esc_url_raw( rest_url( WPI_MLITE_REST_NS ) ),
+				'nonce'     => wp_create_nonce( 'wp_rest' ),
+				'version'   => WPI_MLITE_VERSION,
+				'tab'       => $tab,
+				'tabUrls'   => $tab_urls,
+				'askReview' => $this->app->make( ReviewPrompt::class )->is_due(),
 			)
 		) . ';';
 	}

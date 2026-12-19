@@ -9,6 +9,7 @@ use WPIntegrations\MailerLiteConnector\Http\Controllers\ConnectionController;
 use WPIntegrations\MailerLiteConnector\Http\Controllers\FlowController;
 use WPIntegrations\MailerLiteConnector\Http\Controllers\LogController;
 use WPIntegrations\MailerLiteConnector\Http\Controllers\MetaController;
+use WPIntegrations\MailerLiteConnector\Http\Controllers\ReviewController;
 use WPIntegrations\MailerLiteConnector\Http\Controllers\SettingsController;
 
 defined( 'ABSPATH' ) || exit;
@@ -30,6 +31,8 @@ return static function ( WPIntegrations\MailerLiteConnector\Http\Router $router 
 	$router->get( '/logs', array( LogController::class, 'index' ) );
 	$router->post( '/logs/delete', array( LogController::class, 'destroy' ) );
 	$router->post( '/logs/clear', array( LogController::class, 'clear' ) );
+
+	$router->post( '/review/dismiss', array( ReviewController::class, 'dismiss' ) );
 
 	$router->get( '/settings', array( SettingsController::class, 'show' ) );
 	$router->post( '/settings', array( SettingsController::class, 'update' ) );
